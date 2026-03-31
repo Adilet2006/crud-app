@@ -1,0 +1,113 @@
+<div class="page">
+  <div class="container">
+    <h1 class="title">Task Manager</h1>
+    <p class="subtitle">Angular + ASP.NET Core + PostgreSQL</p>
+
+    <div class="form-card">
+      <input
+        [(ngModel)]="newTitle"
+        placeholder="Task title"
+        class="input"
+      />
+
+      <input
+        [(ngModel)]="newDescription"
+        placeholder="Task description"
+        class="input"
+      />
+
+      <button (click)="addTask()" class="add-btn">
+        Add Task
+      </button>
+    </div>
+
+    <div class="top-row">
+      <span class="count-badge">Count: {{ filteredTasks.length }}</span>
+
+      <div class="filters">
+        <button
+          class="filter-btn"
+          [class.active]="currentFilter === 'all'"
+          (click)="setFilter('all')"
+        >
+          All
+        </button>
+
+        <button
+          class="filter-btn"
+          [class.active]="currentFilter === 'active'"
+          (click)="setFilter('active')"
+        >
+          Active
+        </button>
+
+        <button
+          class="filter-btn"
+          [class.active]="currentFilter === 'completed'"
+          (click)="setFilter('completed')"
+        >
+          Completed
+        </button>
+      </div>
+    </div>
+
+    <div class="task-list">
+      @for (task of filteredTasks; track task.id) {
+        <div class="task-card">
+          @if (editingTaskId === task.id) {
+            <div class="edit-card">
+              <input
+                [(ngModel)]="editTitle"
+                placeholder="Edit title"
+                class="input"
+              />
+
+              <input
+                [(ngModel)]="editDescription"
+                placeholder="Edit description"
+                class="input"
+              />
+
+              <div class="edit-actions">
+                <button (click)="saveEdit(task)" class="save-btn">Save</button>
+                <button (click)="cancelEdit()" class="cancel-btn">Cancel</button>
+              </div>
+            </div>
+          } @else {
+            <div class="task-left">
+              <input
+                type="checkbox"
+                [checked]="task.isCompleted"
+                (change)="toggleTask(task)"
+                class="checkbox"
+              />
+
+              <div class="task-text">
+                <div
+                  class="task-title"
+                  [class.completed]="task.isCompleted"
+                >
+                  {{ task.title }}
+                </div>
+
+                <div class="task-description">
+                  {{ task.description }}
+                </div>
+              </div>
+            </div>
+
+            <div class="task-actions">
+              <button (click)="startEdit(task)" class="edit-btn">
+                Edit
+              </button>
+
+              <button (click)="deleteTask(task.id)" class="delete-btn">
+                Delete
+              </button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>
